@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular categories</title>
+</head>
+
+<body>
+    <section class="popular-categories">
+        <div class="main-container">
+            <div class="popular-categories__box">
+                <div class="popular-categories__img">
+                    <img src="https://placehold.co/400x400">
+                </div>
+                <span class="popular-categories__title">Кольца</span>
+                <div class="popular-categories__hover-container">
+                    <span class="popular-categories__hover-title">Кольца</span>
+                    <a href="#!" class="popular-categories__btn btn-link">Перейти в каталог</a>
+                </div>
+            </div>
+            <div class="popular-categories__box">
+                <div class="popular-categories__img">
+                    <img src="https://placehold.co/400x400">
+                </div>
+                <span class="popular-categories__title">Обручальные кольца</span>
+                <div class="popular-categories__hover-container">
+                    <span class="popular-categories__hover-title">Обручальные кольца</span>
+                    <a href="#!" class="popular-categories__btn btn-link">Перейти в каталог</a>
+                </div>
+            </div>
+            <div class="popular-categories__box">
+                <div class="popular-categories__img">
+                    <img src="https://placehold.co/400x400">
+                </div>
+                <span class="popular-categories__title">Серьги</span>
+                <div class="popular-categories__hover-container">
+                    <span class="popular-categories__hover-title">Серьги</span>
+                    <a href="#!" class="popular-categories__btn btn-link">Перейти в каталог</a>
+                </div>
+            </div>
+            <div class="popular-categories__box">
+                <div class="popular-categories__img">
+                    <img src="https://placehold.co/400x400">
+                </div>
+                <span class="popular-categories__title">Якутские украшения</span>
+                <div class="popular-categories__hover-container">
+                    <span class="popular-categories__hover-title">Якутские украшения</span>
+                    <a href="#!" class="popular-categories__btn btn-link">Перейти в каталог</a>
+                </div>
+            </div>
+            <div class="popular-categories__box">
+                <div class="popular-categories__img">
+                    <img src="https://placehold.co/400x400">
+                </div>
+                <span class="popular-categories__title">Подвески</span>
+                <div class="popular-categories__hover-container">
+                    <span class="popular-categories__hover-title">Подвески</span>
+                    <a href="#!" class="popular-categories__btn btn-link">Перейти в каталог</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .popular-categories .main-container {
+            display: flex;
+            height: 400px;
+        }
+
+        .popular-categories__box {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+            transition: .5s;
+            margin: 0 1%;
+            box-shadow: 0 20px 30px rgba(0, 0, 0, .1);
+            line-height: 0;
+        }
+
+        .popular-categories__box::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 1;
+            transition: .3s;
+            z-index: 1;
+        }
+
+        .popular-categories__box:hover::after {
+            opacity: 0.3;
+        }
+
+        .popular-categories__img {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .popular-categories__img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .popular-categories__box:hover {
+            flex: 1 1 15%;
+        }
+
+        .popular-categories__box:hover>img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .popular-categories__title {
+            position: absolute;
+            bottom: 120px;
+            height: 68px;
+            left: 45%;
+            transform: translateX(-50%) rotate(-90deg);
+            width: 80%;
+            font-size: 34px;
+            line-height: 1.2;
+            font-weight: 300;
+            color: #fff;
+            opacity: 1;
+            transition: .2s;
+            z-index: 2;
+        }
+
+        .popular-categories__box:hover .popular-categories__title {
+            opacity: 0;
+        }
+
+        .popular-categories__hover-container {
+            position: absolute;
+            bottom: 10%;
+            left: 55px;
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-size: 28px;
+            line-height: 1.2;
+            color: #fff;
+            opacity: 0;
+            transition: .3s;
+            z-index: 2;
+        }
+
+        .popular-categories__box:hover .popular-categories__hover-container {
+            width: 80%;
+            opacity: 1;
+        }
+
+        .popular-categories__btn {
+            padding: 15px 20px;
+            align-self: baseline;
+            text-wrap: nowrap;
+        }
+
+        @media(max-width: 1200px) {
+            .popular-categories__title {
+                bottom: 90px;
+            }
+
+            .popular-categories__hover-container {
+                left: 35px;
+            }
+
+            .popular-categories__btn {
+                padding: 15px 15px;
+            }
+        }
+
+        @media(max-width: 991px) {
+            .popular-categories .main-container {
+                flex-direction: column;
+                gap: 1px;
+                height: 800px;
+            }
+
+            .popular-categories__box {
+                flex: 1;
+                margin: 0;
+                padding: 40px;
+            }
+
+            .popular-categories__title {
+                position: relative;
+                bottom: unset;
+                left: unset;
+            }
+
+            .popular-categories__box:hover .popular-categories__title {
+                opacity: 1;
+            }
+
+            .popular-categories__hover-container {
+                left: unset;
+            }
+
+            .popular-categories__hover-title {
+                display: none;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .popular-categories__title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</body>
+
+</html>
